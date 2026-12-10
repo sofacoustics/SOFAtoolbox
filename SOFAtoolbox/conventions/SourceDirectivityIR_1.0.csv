@@ -27,12 +27,13 @@ GLOBAL:SourceManufacturer		m		attribute	Manufacturer of the device under test.
 GLOBAL:SourceModel		m		attribute	Model of the device under test. 
 GLOBAL:SerialNumber				attribute	Serial number of the device under test.
 GLOBAL:Symmetry				attribute	In which plane is the device under test considered symmetrical, e.g. None, horizontal, vertical, quarter, axial, right half, etc.
-Normalization	0	m	I	double	0: No or unknown normalization; 1: Normalized relative to on-axis data (SourceView direction); 2. Per-direction normalization (data in each direction is normalized by a specific on-axis data). See standard for further information.
+Normalization	0	m	I	double	"0: No or unknown normalization; 1: Normalized relative to on-axis data (SourceView direction); 2: Diffuse-field normalisation (normalisation by spatial average response). 3: Per-direction normalization (data in each direction is normalized by a specific on-axis data). See standard for further information."
 Normalization:Description				attribute	Narrative explanation of the normalization. 
 Normalization:References				attribute	Reference to publications describing the normalization. 
 Normalization:URI				attribute	URIs or DOIs to publications describing the normalization. 
-EmitterSensitivity	1		III, INI, IIE, MII, INE, MNI, MIE, MNE	double	Sensitivity of all specified emitters. Recommended for loudspeakers: The sensitivity of loudspeaker typically correspond to the on-axis response at 1m for speaker driven at 2.83V.
-EmitterSensitivity:Symbol	Pa/V/m			attribute	Abbreviated unit of the sensitivity. Recommended for loudspeakers: If sensitivity is provided, this shall be provided. either in Pa, or in dB SPL.
+EmitterSensitivity	1		III, IEN, MEN	double	Sensitivity of all specified emitters. Recommended for loudspeakers: The sensitivity of loudspeaker typically correspond to the on-axis response at 1m for speaker driven at 2.83V.
+EmitterSensitivity:Symbol	Pa/V			attribute	Symbol for the sensitivity data. 
+EmitterSensitivity:Units	pascal per volt			attribute	Unit of the sensitivity. Recommended for loudspeakers: If sensitivity is provided, this shall be provided. either in Pa, or in dB SPL.
 EmitterSensitivity:Description				attribute	Narrative description of sensitivity. Recommended for loudspeakers: Describes the measurement method (i.e., at a distance of 1m and for a current of 2.83 V) and/or normalisation (i.e., measured in far field and referenced back to 1m and 2.83 V).
 EmitterMaxInputVoltage	0		II, IE, NI, NE	double	Recommended for loudspeakers: The maximum input voltage (V_rms), following AES-2 recommandations. It can be given as a single broadband value, or different broadband values for each measurement, or as an impulse response to store frequency dependent values.
 EmitterMaxInputVoltage:Units	volt			attribute	Narrative description of the maximum input voltage. 
@@ -68,7 +69,7 @@ EmitterPosition	[0 0 0]	m	ICI, ECI	double	Position of the emitter relative to So
 EmitterPosition:Type	cartesian	m		attribute	Type of the coordinate system used.
 EmitterPosition:Units	metre	m		attribute	Units of the coordinates.
 Data.IR	0	m	mrne	double	Impulse responses
-Data.NormalizationIR	1		IIII, IIIE, IINI, IINE, IRII, IRIE, IRNI, IRNE, MIII, MIIE, MINI, MINE, MRII, MRIE, MRNI, MRNE	double	Impulse response(s) (or gain-factor) used for the normalization of Data.IR. The dimension depends on Normalization.
+Data.NormalizationIR	1		IIII, IINI, MINE, IRNI, MRNE	double	Impulse response(s) (or gain-factor) used for the normalization of Data.IR. The dimension depends on Normalization.
 Data.SamplingRate	48000	m	I, M	double	Sampling rate of the samples in Data.IR and Data.Delay
 Data.SamplingRate:Units	hertz	m		attribute	Unit of the sampling rate
 Data.Delay	0	m	IRI, MRI, MRE	double	Additional delay of each IR (in samples)

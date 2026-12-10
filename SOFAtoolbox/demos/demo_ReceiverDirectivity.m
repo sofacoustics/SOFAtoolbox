@@ -13,10 +13,10 @@
 close all;
 
 clear fn;
-fn{1} = 'receiver/NT5_directivity_IR_01.sofa';
-fn{end+1} = 'receiver/NT5_directivity_TF_01.sofa';
-fn{end+1} = 'receiver/synthetic_directivity_IR_01.sofa';
-fn{end+1} = 'receiver/synthetic_directivity_TF_01.sofa';
+fn{1} =     'receiver/NT5_directivity_IR_10.sofa'; % example of acoustically measured directivities stored in FIR
+% fn{end+1} = 'receiver/NT5_directivity_TF_10.sofa';
+% fn{end+1} = 'receiver/synthetic_directivity_IR_10.sofa';
+fn{end+1} = 'receiver/synthetic_directivity_TF_10.sofa'; % example of synthetic directivities stored in TF
 
 freqs = [125, 250, 500, 1000, 2000, 4000, 8000];  % Frequencies to plot (Hz)
 M = 1; 

@@ -31,7 +31,7 @@ GLOBAL:ReceiverTransducerType				attribute	The electro-acoustic transducer type 
 GLOBAL:ReceiverAcousticalOperatingPrinciple				attribute	The Acoustical Operating Principle, e.g. Pressure gradient transducer, Pressure transducer
 GLOBAL:ReceiverSymmetry				attribute	In which plane is the microphe considered symmetrical, e.g. None, horizontal, vertical, quarter, axial
 GLOBAL:ReceiverPolarPattern				attribute	The polar pattern of the microphone (e.g., hyper-cardiod). If individual patterns need to be stored for every receiver, it shall be provided by a custom string 'PolarPatterns' with dimensions RS, ES.
-ReceiverNormalization	0	m	I	double	0: No or unknown normalization; 1: Normalized re ListenerView or SourceView (on-axis normalization); 2: Average removed (diffuse-field response). Reference: 1: DIN EN 60268-4, S. Weinzierl et. al. Handbuch der Audiotechnik. 2: Ackermann et.al. Musical instruments as dynamic sound sources
+ReceiverNormalization	0	m	I	double	0: No or unknown normalization; 1: Normalized re ListenerView or SourceView (on-axis normalization); 2: Average removed (diffuse-field response); 3: Per-direction normalization of multiple on-axis measurements. Reference: 1: DIN EN 60268-4, S. Weinzierl et. al. Handbuch der Audiotechnik. 2: Ackermann et.al. Musical instruments as dynamic sound sources. 3: Sec. 4.1 in Feistel and Ahnert, 2007
 ReceiverSensitivity	0		III, IRI, IIN, IRN, MII,MRI, MIN, MRN	double	The sensititvity of the microphone. If one sensitivity is provided it holds for all receivers.
 ReceiverSensitivity:Symbol	mV/Pa			attribute	If sensitivity is provided, this shall be provided. It shall be mv/Pa, dBV or dBFs/Pa (for digital microphones)
 ReceiverSensitivity:MeasurementDescription				attribute	Describes the measurement method, e.g., at 500Hz, at 1kHz
@@ -70,11 +70,11 @@ SourceView:Reference		m		attribute	Narrative description of the spatial referenc
 SourceUp	[0 0 1]	m	IC, MC	double	Up vector of the acoustic source (loudspeaker or silentspeaker)
 SourceUp:Reference		m		attribute	Narrative description of the spatial reference of the source up, e.g., 'Along the keys, keys up' for a trumpet or 'Perpendicular to the top plate' for a loudspeaker. Mandatory in order to provide a reference across different sources.
 EmitterPosition	[0 0 0]	m	ECI, ECM	double	Position. In a simple settings, a single emitter is considered that is collocated with the source.
-EmitterPosition:Type	spherical	m		attribute	Type of the coordinate system used.
-EmitterPosition:Units	degree, degree, metre	m		attribute	Units of the coordinates.
+EmitterPosition:Type	cartesian	m		attribute	Type of the coordinate system used.
+EmitterPosition:Units	metre	m		attribute	Units of the coordinates.
 EmitterDescriptions	{''}		MS, ES, IS	string	A more detailed description of the Emitters. For example, this may be the strings of a violin or the units of a loudspeaker.
 Data.IR	0	m	mrne	double	Impulse responses
 Data.SamplingRate	48000	m	I, M	double	Sampling rate of the samples in Data.IR and Data.Delay
 Data.SamplingRate:Units	hertz	m		attribute	Unit of the sampling rate
 Data.Delay	0	m	IRI, MRI, MRE	double	Additional delay of each IR (in samples)
-Data.NormalizationIR	1		IIII, MINE, MRNE	double	Provide impulse response or gain-factor used for the normalization.
+Data.NormalizationIR	1		IIII, IINI, IINE, MINE, MRNE	double	Provide impulse response or gain-factor used for the normalization.

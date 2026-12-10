@@ -13,9 +13,12 @@
 close all;
 
 clear fn;
-fn{1} = 'source/c6_SourceDirectivityIR.sofa';
-fn{end+1} = 'source/c6_SourceDirectivityTF.sofa';
-fn{end+1} = 'source/CardioidDirectivityIR_30dB_lowpass_512_48K.sofa';
+fn{1} =     'source/c6_SourceDirectivityTF.sofa'; % example of acoustically measured directivities stored in TF
+fn{end+1} = 'source/CardioidLowPass_30dB_512_48K.sofa'; % example of synthesized directivities stored in FIR
+% fn{end+1} = 'source/OmniDirectivity_128.sofa';
+% fn{end+1} = 'source/CardioidFrequencyIndependent_30dB_128.sofa';
+% fn{end+1} = 'source/c6_SourceDirectivityIR.sofa';
+
 
 freqs = [125, 250, 500, 1000, 2000, 4000, 8000];  % Frequencies to plot (Hz)
 M = 1; 
@@ -74,6 +77,7 @@ for ii=1:length(fn)
       else
         if exist('OCTAVE_VERSION','builtin') == 0 
           polarplot(theta_sorted, (mag(idx)-min(mag)));
+          %stem(mag(idx));
         else          
           polar(theta_sorted, (mag(idx)-min(mag)));
         end
